@@ -33,7 +33,19 @@ useSeoMeta({
 <template>
   <div class="page">
     <main class="teaser">
-      <h1 class="headline">{{ t("announcement.headline") }}</h1>
+      <header class="hero">
+        <h1 class="headline">{{ t("announcement.headline") }}</h1>
+        <time class="event-datetime" datetime="2027-08-14T09:00:00+08:00">
+          <span class="event-date">{{ t("announcement.date") }}</span>
+          <span class="event-time">{{ t("announcement.time") }}</span>
+        </time>
+      </header>
+      <EventCountdown
+        target-date="2027-08-14"
+        target-time="09:00:00"
+        time-zone="Asia/Taipei"
+      />
+      <EventLocation />
     </main>
     <SiteFooter />
   </div>
@@ -49,10 +61,19 @@ useSeoMeta({
 }
 
 .teaser {
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
   text-align: center;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
 }
 
 .headline {
@@ -62,5 +83,22 @@ useSeoMeta({
   line-height: 1.2;
   text-wrap: balance;
   text-shadow: 0 1px 3px #0a235c;
+}
+
+.event-datetime {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  font-size: clamp(1.15rem, 1rem + 0.85vw, 1.75rem);
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 3px #0a235c;
+}
+
+.event-time {
+  font-size: 0.82em;
+  color: #d0f4ff;
 }
 </style>

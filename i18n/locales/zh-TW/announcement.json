@@ -1,9 +1,26 @@
 {
   "announcement": {
-    "title": "台灣馬聚2027｜2027年夏天",
+    "title": "台灣馬聚2027｜2027年8月14日",
     "headline": "2027年夏天 好像有什麼事情要發生了",
-    "description": "台灣馬聚將於2027年夏天回歸，更多消息敬請期待。",
+    "description": "台灣馬聚2027將於2027年8月14日09:00（UTC+8）在阿斯生活空間舉辦，更多消息敬請期待。",
+    "date": "2027年8月14日",
+    "time": "09:00 (UTC+8)",
     "shareImageAlt": "深藍底上的台灣馬聚標誌"
+  },
+  "countdown": {
+    "title": "活動倒數",
+    "days": "天",
+    "hours": "時",
+    "minutes": "分",
+    "seconds": "秒",
+    "eventEnded": "活動已完結",
+    "eventStarted": "盛會已奏響"
+  },
+  "location": {
+    "title": "活動位置",
+    "name": "阿斯生活空間",
+    "address": "新北市三重區三和路四段111號10樓",
+    "mapTitle": "Google地圖顯示TWBC台灣馬聚活動場地位置"
   },
   "error": {
     "notFound": "找不到頁面",
