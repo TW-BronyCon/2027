@@ -37,8 +37,7 @@ useSeoMeta({
 
 <template>
   <div class="page">
-    <AnnouncementBackground />
-    <main class="page-content">
+    <main>
       <header class="hero">
         <div class="announcement">
           <div class="event-heading">
@@ -59,25 +58,16 @@ useSeoMeta({
         <EventLocation class="venue-panel" />
       </div>
     </main>
-    <SiteFooter class="page-footer" />
+    <SiteFooter />
   </div>
 </template>
 
 <style scoped>
 .page {
-  --scene-floor: clamp(39rem, 165vw, 45rem);
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-rows: 1fr auto;
   min-block-size: 100vh;
   min-block-size: 100dvh;
-  background: #102651;
-}
-
-.page-content,
-.page-footer {
-  position: relative;
 }
 
 .hero {
@@ -137,10 +127,6 @@ useSeoMeta({
 }
 
 @media (min-width: 60rem) and (orientation: landscape) {
-  .page {
-    --scene-floor: max(31rem, 49vw);
-  }
-
   .hero {
     grid-template-columns: 1fr minmax(0, 1fr);
     align-items: center;
