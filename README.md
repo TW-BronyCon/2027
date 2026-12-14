@@ -90,11 +90,11 @@ Edit `i18n/locales/en/announcement.json` and
 `announcement.logoAlt` as its accessible name. `announcement.title` sets the
 search result and social card title.
 
-The announcement backdrop uses WebP exports in `public/background/` from the
-shared artboard in `public/assets/`. The illustration stays behind the
-announcement, map and footer. Scrolling zooms toward Taipei while the mascot
-shrinks toward the lower left. Browsers without scroll animation support and
-visitors who prefer reduced motion see the same illustration without motion.
+The site-wide backdrop uses WebP exports in `public/background/` from the
+shared artboard in `public/assets/`. Scrolling zooms toward Taipei while the
+mascot shrinks toward the lower left. Short pages show that final composition
+without motion, as do browsers without scroll animation support and visitors
+who prefer reduced motion.
 
 Google Sheets is not connected. A future build-time sync can map one row per
 locale (`locale`, `title`, `description`) into these files before the build.

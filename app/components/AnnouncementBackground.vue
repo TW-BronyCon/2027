@@ -1,6 +1,36 @@
 <script setup lang="ts">
 const base = `${useRuntimeConfig().app.baseURL}background/`;
 const sizes = "max(104vw, clamp(29rem, 155vw, 58rem))";
+const backdrop = useTemplateRef("backdrop");
+const stage = useTemplateRef("stage");
+const canTravel = shallowRef(false);
+let observer: ResizeObserver | undefined;
+
+onMounted(() => {
+  if (
+    !backdrop.value ||
+    !stage.value ||
+    !CSS.supports(
+      "(animation-timeline: scroll(root)) and (animation-range: 0px)",
+    )
+  ) {
+    return;
+  }
+
+  const root = document.documentElement;
+  const update = () => {
+    // Keep the destination framing when there is too little room for a gentle pan.
+    canTravel.value =
+      root.scrollHeight - root.clientHeight >= root.clientHeight / 4;
+  };
+
+  observer = new ResizeObserver(update);
+  observer.observe(backdrop.value);
+  observer.observe(stage.value);
+  update();
+});
+
+onUnmounted(() => observer?.disconnect());
 
 // The scenery exports share the bottom edge of the 4096px artboard.
 const layers = [
@@ -12,8 +42,13 @@ const layers = [
 </script>
 
 <template>
-  <div class="backdrop" aria-hidden="true">
-    <div class="stage">
+  <div
+    ref="backdrop"
+    class="backdrop"
+    :class="{ 'backdrop--travel': canTravel }"
+    aria-hidden="true"
+  >
+    <div ref="stage" class="stage">
       <div class="artboard">
         <div class="scenery">
           <div class="horizon">
@@ -56,7 +91,9 @@ const layers = [
 
 <style scoped>
 .backdrop {
+  --floor: var(--scene-floor, 76dvh);
   position: absolute;
+  z-index: -1;
   inset: 0;
   pointer-events: none;
 }
@@ -73,13 +110,15 @@ const layers = [
 .stage::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 66%, #102651a6);
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 28%, #100b2c4d 100%),
+    linear-gradient(#0b173c73, #0b173c59 58%, #0c163d99 100%);
   content: "";
 }
 
 .artboard {
   position: absolute;
-  inset-block-end: calc(100% - var(--scene-floor));
+  inset-block-end: calc(100% - var(--floor));
   inset-inline-start: 50%;
   /* Crop in toward the mascot and Taipei 101 on narrow, tall screens. */
   inline-size: max(104%, clamp(29rem, 155vw, 58rem));
@@ -94,6 +133,9 @@ const layers = [
 }
 
 .scenery {
+  --pan-x: min(7vw, 5rem);
+  --pan-y: max(0px, 87dvh - var(--floor));
+  --zoom: var(--scene-rest-zoom, 1.24);
   transform-origin: 50% 85%;
 }
 
@@ -132,39 +174,56 @@ const layers = [
   inset-block-end: 3.515625%;
   inline-size: 32.03125%;
   block-size: auto;
+  --pan-x: clamp(-3.5rem, -6vw, -1rem);
+  --pan-y: calc(70dvh - var(--floor));
+  --zoom: 0.52;
   transform-origin: 50% 100%;
 }
 
+.sky,
+.rainbow {
+  /* Ease the distant sky against the camera move so it travels less than the city. */
+  --pan-x: max(-2.5vw, -2rem);
+  --pan-y: 0px;
+  --zoom: 1;
+}
+
+.scenery,
+.mascot,
+.sky,
+.rainbow {
+  --destination: translate(var(--pan-x), var(--pan-y)) scale(var(--zoom));
+  transform: var(--destination);
+}
+
+@media (max-width: 40rem) {
+  /* Bring the road and the mascot up to the edge of the stacked footer. */
+  .scenery {
+    --pan-y: calc(56dvh - var(--floor));
+  }
+
+  .mascot {
+    --pan-y: calc(51dvh - var(--floor));
+  }
+}
+
+@media (min-width: 60rem) and (orientation: landscape) {
+  .scenery {
+    --pan-x: min(9vw, 8rem);
+  }
+
+  .mascot {
+    --pan-x: clamp(-24rem, -23vw, -13rem);
+    --pan-y: calc(100dvh - 12rem - var(--floor));
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root)) {
-    .scenery,
-    .mascot {
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px) {
+    .backdrop--travel :is(.scenery, .mascot, .sky, .rainbow) {
       /* Ease gently at the ends without rushing the middle of the scroll. */
       animation: scene-travel auto cubic-bezier(0.22, 0, 0.78, 1) both;
       animation-timeline: scroll(root);
-    }
-
-    .scenery {
-      --pan-x: min(7vw, 5rem);
-      --pan-y: max(0px, 87dvh - var(--scene-floor));
-      --zoom: 1.24;
-    }
-
-    .mascot {
-      --pan-x: clamp(-3.5rem, -6vw, -1rem);
-      --pan-y: calc(70dvh - var(--scene-floor));
-      --zoom: 0.52;
-    }
-
-    @media (min-width: 60rem) and (orientation: landscape) {
-      .scenery {
-        --pan-x: min(9vw, 8rem);
-      }
-
-      .mascot {
-        --pan-x: clamp(-24rem, -23vw, -13rem);
-        --pan-y: calc(100dvh - 12rem - var(--scene-floor));
-      }
     }
   }
 }
@@ -175,7 +234,7 @@ const layers = [
   }
 
   to {
-    transform: translate(var(--pan-x), var(--pan-y)) scale(var(--zoom));
+    transform: var(--destination);
   }
 }
 </style>

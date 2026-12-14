@@ -176,7 +176,7 @@ const socials = [
 <style scoped>
 .footer {
   color: #fff;
-  background-color: #102651b8;
+  background: linear-gradient(#0b1a3d99, #0b1639e6 80%, #0b1333);
   padding: 1.5rem;
   font-size: 0.875rem;
 }

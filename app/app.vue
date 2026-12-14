@@ -114,8 +114,28 @@ onBeforeUnmount(() => disposeWheelSmoothing?.());
 </script>
 
 <template>
-  <NuxtPage />
+  <div class="site-shell">
+    <AnnouncementBackground />
+    <NuxtPage />
+  </div>
 </template>
+
+<style scoped>
+.site-shell {
+  --scene-floor: clamp(39rem, 165vw, 45rem);
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: #102651;
+}
+
+@media (min-width: 60rem) and (orientation: landscape) {
+  .site-shell {
+    --scene-floor: max(31rem, 49vw);
+  }
+}
+</style>
 
 <style>
 :root {
