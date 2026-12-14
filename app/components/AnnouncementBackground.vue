@@ -117,7 +117,21 @@ const layers = [
 }
 
 .artboard {
+  --scene-zoom: var(--scene-rest-zoom, 1.24);
+  --pivot-from-floor: -15cqw;
+  /* Landing point on the painted road, measured from the scenery's zoom pivot. */
+  --road-from-pivot: 6cqw;
+  --road-offset: calc(
+    var(--pivot-from-floor) + var(--road-from-pivot) * var(--scene-zoom)
+  );
+  --preferred-pan-y: max(0px, 87dvh - var(--floor));
+  --road-limit: 70dvh;
+  --scenery-pan-y: min(
+    var(--preferred-pan-y),
+    var(--road-limit) - var(--floor) - var(--road-offset)
+  );
   position: absolute;
+  container-type: inline-size;
   inset-block-end: calc(100% - var(--floor));
   inset-inline-start: 50%;
   /* Crop in toward the mascot and Taipei 101 on narrow, tall screens. */
@@ -134,9 +148,9 @@ const layers = [
 
 .scenery {
   --pan-x: min(7vw, 5rem);
-  --pan-y: max(0px, 87dvh - var(--floor));
-  --zoom: var(--scene-rest-zoom, 1.24);
-  transform-origin: 50% 85%;
+  --pan-y: var(--scenery-pan-y);
+  --zoom: var(--scene-zoom);
+  transform-origin: 50% calc(100% + var(--pivot-from-floor));
 }
 
 .horizon {
@@ -169,14 +183,17 @@ const layers = [
 
 /* This crop starts at x=832 and ends 144px above the artboard's bottom. */
 .mascot {
+  --mascot-inset: 3.515625cqw;
+  --pan-x: clamp(-3.5rem, -6vw, -1rem);
+  --pan-y: calc(
+    var(--scenery-pan-y) + var(--road-offset) + var(--mascot-inset)
+  );
+  --zoom: 0.52;
   position: absolute;
   inset-inline-start: 20.3125%;
-  inset-block-end: 3.515625%;
+  inset-block-end: var(--mascot-inset);
   inline-size: 32.03125%;
   block-size: auto;
-  --pan-x: clamp(-3.5rem, -6vw, -1rem);
-  --pan-y: calc(70dvh - var(--floor));
-  --zoom: 0.52;
   transform-origin: 50% 100%;
 }
 
@@ -197,24 +214,24 @@ const layers = [
 }
 
 @media (max-width: 40rem) {
-  /* Bring the road and the mascot up to the edge of the stacked footer. */
-  .scenery {
-    --pan-y: calc(56dvh - var(--floor));
-  }
-
-  .mascot {
-    --pan-y: calc(51dvh - var(--floor));
+  .artboard {
+    --preferred-pan-y: calc(56dvh - var(--floor));
+    --road-limit: 49dvh;
   }
 }
 
 @media (min-width: 60rem) and (orientation: landscape) {
+  .artboard {
+    --road-from-pivot: 3.5cqw;
+    --road-limit: max(52dvh, 100dvh - 15rem);
+  }
+
   .scenery {
     --pan-x: min(9vw, 8rem);
   }
 
   .mascot {
     --pan-x: clamp(-24rem, -23vw, -13rem);
-    --pan-y: calc(100dvh - 12rem - var(--floor));
   }
 }
 

@@ -92,9 +92,9 @@ search result and social card title.
 
 The site-wide backdrop uses WebP exports in `public/background/` from the
 shared artboard in `public/assets/`. Scrolling zooms toward Taipei while the
-mascot shrinks toward the lower left. Short pages show that final composition
-without motion, as do browsers without scroll animation support and visitors
-who prefer reduced motion.
+mascot shrinks toward the lower left and comes to rest on the rainbow road.
+Short pages show that final composition without motion, as do browsers without
+scroll animation support and visitors who prefer reduced motion.
 
 Google Sheets is not connected. A future build-time sync can map one row per
 locale (`locale`, `title`, `description`) into these files before the build.
