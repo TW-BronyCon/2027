@@ -1,13 +1,18 @@
 <script setup lang="ts">
 const { locale, t } = useI18n();
+const {
+  app: { baseURL },
+  public: { siteOrigin },
+} = useRuntimeConfig();
+const siteBase = siteOrigin
+  ? new URL(baseURL.replace(/\/?$/, "/"), siteOrigin)
+  : new URL("https://twbronycon.org/2027/");
 const title = computed(() => t("announcement.title"));
 const description = computed(() => t("announcement.description"));
 const shareUrl = computed(() =>
-  locale.value === "en"
-    ? "https://twbronycon.org/2027/en/"
-    : "https://twbronycon.org/2027/",
+  locale.value === "en" ? new URL("en/", siteBase).href : siteBase.href,
 );
-const shareImage = "https://twbronycon.org/2027/og-2027.png";
+const shareImage = new URL("og-2027.png", siteBase).href;
 const imageAlt = computed(() => t("announcement.shareImageAlt"));
 
 useSeoMeta({

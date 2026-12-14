@@ -16,7 +16,7 @@ const base = useRuntimeConfig().app.baseURL;
 <style scoped>
 .announcement-logo {
   display: block;
-  inline-size: clamp(8rem, 24vw, 17rem);
+  inline-size: clamp(8.5rem, 26vw, 18.5rem);
   block-size: auto;
 }
 </style>

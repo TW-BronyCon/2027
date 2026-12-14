@@ -197,6 +197,10 @@ const socials = [
 .top,
 .bottom {
   justify-content: space-between;
+  align-items: flex-end;
+}
+
+.links {
   align-items: center;
 }
 
@@ -221,6 +225,9 @@ const socials = [
 
 .text-link {
   text-decoration: none;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
 }
 
 .text-link:hover {
@@ -240,6 +247,9 @@ const socials = [
   min-inline-size: 2.75rem;
   min-block-size: 2.75rem;
   border-radius: 0.5rem;
+  transition:
+    color 0.2s ease,
+    filter 0.2s ease;
 }
 
 .archives {
@@ -268,7 +278,8 @@ const socials = [
 }
 
 .icon-link:hover {
-  background-color: #ffffff24;
+  color: #d0f4ff;
+  filter: drop-shadow(0 0 0.55rem #a5ecff);
 }
 
 .footer a:focus-visible {
@@ -280,5 +291,35 @@ const socials = [
   inline-size: 2.5rem;
   block-size: 2rem;
   object-fit: contain;
+}
+
+@media (max-width: 40rem) {
+  .top,
+  .bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .top {
+    gap: 1.25rem;
+  }
+
+  .brand {
+    justify-items: center;
+  }
+
+  .links {
+    justify-content: center;
+  }
+
+  .bottom {
+    gap: 0.75rem;
+  }
+
+  .archive-years {
+    justify-content: center;
+    max-inline-size: none;
+  }
 }
 </style>
