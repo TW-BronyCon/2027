@@ -3,6 +3,11 @@ const publishSitemap = process.env.NUXT_APP_BASE_URL === "/2027/";
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-23",
   modules: ["@nuxtjs/i18n", "@nuxtjs/sitemap"],
+  runtimeConfig: {
+    public: {
+      siteOrigin: "",
+    },
+  },
   site: { url: "https://twbronycon.org", trailingSlash: true },
   sitemap: {
     enabled: publishSitemap,

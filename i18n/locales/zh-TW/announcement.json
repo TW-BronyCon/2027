@@ -1,11 +1,11 @@
 {
   "announcement": {
     "title": "台灣馬聚2027｜2027年8月14日",
-    "headline": "2027年夏天 好像有什麼事情要發生了",
     "description": "台灣馬聚2027將於2027年8月14日09:00（UTC+8）在阿斯生活空間舉辦，更多消息敬請期待。",
     "date": "2027年8月14日",
     "time": "09:00 (UTC+8)",
-    "shareImageAlt": "深藍底上的台灣馬聚標誌"
+    "shareImageAlt": "台灣馬聚2027標誌旁有小馬站在彩虹道路上，背景是城市天際線。",
+    "logoAlt": "台灣馬聚2027"
   },
   "countdown": {
     "title": "活動倒數",
@@ -27,9 +27,9 @@
     "unexpected": "發生錯誤",
     "backHome": "返回首頁"
   },
-  "archive2026": "2026年活動網站",
   "footer": {
     "partners": "合作網站",
+    "archives": "歷年網站",
     "language": "語言",
     "social": "社群與聯絡方式",
     "email": "電子郵件",

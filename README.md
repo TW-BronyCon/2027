@@ -5,12 +5,15 @@ is at `/en`. Both routes are prerendered.
 
 ## Local development
 
-Use Node.js 24.15 or later in the Node 24 release line.
+Use Node.js 26, as pinned in [`.node-version`](.node-version).
 
 ```sh
 npm ci
 npm run dev
 ```
+
+To use a local origin in social share tags, copy [`.env.example`](.env.example)
+to `.env`. The local `.env` is ignored by Git.
 
 To build and preview the static site:
 
@@ -32,19 +35,50 @@ Nuxt Sitemap prerenders `/sitemap.xml` for the `/2027/` production build only.
 The 2027 error page offers direct links to both language homepages and does
 not redirect automatically.
 
-The latest event provides the social share metadata in both locales and the
-share image at `/2027/og-2027.png`. Production `/2027/` builds use the same
-Google tag as `/2026/`; root-path preview builds do not load it. The apex HTTP
-redirect does not execute analytics, so a visit through `/` is counted on the
-destination page rather than counted twice.
+The latest event provides the social share metadata in both locales and a
+dedicated share card with the 2027 logo, mascot and Taipei skyline at
+`/2027/og-2027.png`. With `NUXT_PUBLIC_SITE_ORIGIN` unset or empty, share
+metadata uses the production `/2027/` URLs even in a root-path preview build.
+Set an origin to use it with `NUXT_APP_BASE_URL` when building share URLs:
+
+```sh
+NUXT_PUBLIC_SITE_ORIGIN=https://twbronycon.org NUXT_APP_BASE_URL=/2027/ npm run build
+```
+
+`NUXT_PUBLIC_SITE_ORIGIN` takes an origin only (scheme and host, with no
+path); `NUXT_APP_BASE_URL` sets the path. These settings do not change the
+separate `NUXT_I18N_BASE_URL` setting for canonical and alternate links, or
+the sitemap policy.
+
+Production `/2027/` builds use the same Google tag as `/2026/`; root-path
+preview builds do not load it. The apex HTTP redirect does not execute
+analytics, so a visit through `/` is counted on the destination page rather
+than counted twice.
 
 ## Previews: Cloudflare Workers
 
-Build with `npm run build` and leave `NUXT_APP_BASE_URL` unset. The
-[Wrangler configuration](wrangler.jsonc) serves `.output/public` from
-`twbc-2027-preview.twbc.workers.dev`. Configure Workers Builds to run
-`npx wrangler deploy` on the primary branch and `npx wrangler preview` on other
-branches. The Worker is static and has no runtime bindings.
+In **Workers & Pages → twbc-2027-preview → Settings → Build**, set the build
+command to `npm run build` for the primary branch and branch previews. Use
+`npx wrangler deploy` as the deploy command and `npx wrangler preview` as
+the Preview command. Branch previews require Wrangler 4.135.0 or later.
+
+`NUXT_PUBLIC_SITE_ORIGIN` is optional. Leave it unset to use the production
+`/2027/` share URLs, or set it as a plain build variable under
+[**Build variables and secrets**](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-variables-and-secrets)
+if you want preview-specific share URLs:
+
+- For the primary branch's Worker deployment, use
+  `https://twbc-2027-preview.twbc.workers.dev`.
+- For a branch preview, use that branch's [stable Preview URL](https://developers.cloudflare.com/workers/previews/#urls)
+  as the origin, without a path. Set it in that Preview's build settings
+  rather than using one branch's URL for all previews. If its URL is not
+  known yet, copy it from the first deployment and rebuild with the variable.
+
+Leave `NUXT_APP_BASE_URL` unset or set it to `/` for Workers Builds. Share
+URLs are written into the static HTML before deploy; Workers Builds does not
+provide a default variable with the Preview URL. Setting a Worker runtime
+variable or secret cannot change the HTML. The [Wrangler configuration](wrangler.jsonc)
+serves `.output/public` without runtime bindings. No `.env` is needed in CI.
 
 Keep the old Cloudflare Pages site available until the Worker serves both
 locales and its 404 page. This migration does not change GitHub Pages.
@@ -52,10 +86,17 @@ locales and its 404 page. This migration does not change GitHub Pages.
 ## Announcement copy
 
 Edit `i18n/locales/en/announcement.json` and
-`i18n/locales/zh-TW/announcement.json`. `announcement.headline` is the visible
-heading; `announcement.title` sets the search result and social card title.
+`i18n/locales/zh-TW/announcement.json`. The logo is the page heading, with
+`announcement.logoAlt` as its accessible name. `announcement.title` sets the
+search result and social card title.
+
+The announcement backdrop uses WebP exports in `public/background/` from the
+shared artboard in `public/assets/`. The illustration stays behind the
+announcement, map and footer. Scrolling zooms toward Taipei while the mascot
+shrinks toward the lower left. Browsers without scroll animation support and
+visitors who prefer reduced motion see the same illustration without motion.
 
 Google Sheets is not connected. A future build-time sync can map one row per
-locale (`locale`, `headline`) into these files before `npm run build`. Escape
-Vue I18n message syntax in cell values and keep any credentials in GitHub Actions
-secrets. Publishing sheet edits will require a rebuild and deploy.
+locale (`locale`, `title`, `description`) into these files before the build.
+Escape Vue I18n message syntax in cell values and keep any credentials in
+GitHub Actions secrets. Publishing sheet edits requires a rebuild and deploy.
