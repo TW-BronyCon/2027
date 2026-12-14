@@ -83,6 +83,12 @@ serves `.output/public` without runtime bindings. No `.env` is needed in CI.
 Keep the old Cloudflare Pages site available until the Worker serves both
 locales and its 404 page. This migration does not change GitHub Pages.
 
+## Mane Roster
+
+The [Mane Roster contract](docs/crew-directory.md) defines how annual sites adopt
+reviewed rosters and versioned portraits without querying Discord at build time.
+This teaser does not have a crew page.
+
 ## Announcement copy
 
 Edit `i18n/locales/en/announcement.json` and
