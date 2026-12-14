@@ -32,9 +32,10 @@ Nuxt Sitemap prerenders `/sitemap.xml` for the `/2027/` production build only.
 The 2027 error page offers direct links to both language homepages and does
 not redirect automatically.
 
-The latest event provides the social share metadata in both locales and the
-share image at `/2027/og-2027.png`. Production `/2027/` builds use the same
-Google tag as `/2026/`; root-path preview builds do not load it. The apex HTTP
+The latest event provides the social share metadata in both locales and a
+dedicated share card with the 2027 logo, mascot and Taipei skyline at
+`/2027/og-2027.png`. Production `/2027/` builds use the same Google tag as
+`/2026/`; root-path preview builds do not load it. The apex HTTP
 redirect does not execute analytics, so a visit through `/` is counted on the
 destination page rather than counted twice.
 
@@ -52,10 +53,17 @@ locales and its 404 page. This migration does not change GitHub Pages.
 ## Announcement copy
 
 Edit `i18n/locales/en/announcement.json` and
-`i18n/locales/zh-TW/announcement.json`. `announcement.headline` is the visible
-heading; `announcement.title` sets the search result and social card title.
+`i18n/locales/zh-TW/announcement.json`. The logo is the page heading, with
+`announcement.logoAlt` as its accessible name. `announcement.title` sets the
+search result and social card title.
+
+The announcement backdrop uses WebP exports in `public/background/` from the
+shared artboard in `public/assets/`. The illustration stays behind the
+announcement, map and footer. Scrolling zooms toward Taipei while the mascot
+shrinks toward the lower left. Browsers without scroll animation support and
+visitors who prefer reduced motion see the same illustration without motion.
 
 Google Sheets is not connected. A future build-time sync can map one row per
-locale (`locale`, `headline`) into these files before `npm run build`. Escape
-Vue I18n message syntax in cell values and keep any credentials in GitHub Actions
-secrets. Publishing sheet edits will require a rebuild and deploy.
+locale (`locale`, `title`, `description`) into these files before the build.
+Escape Vue I18n message syntax in cell values and keep any credentials in
+GitHub Actions secrets. Publishing sheet edits requires a rebuild and deploy.

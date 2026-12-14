@@ -14,13 +14,18 @@ const { t, locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 const base = useRuntimeConfig().app.baseURL;
 const logoBase = `${base}footer/`;
-const localeLink = (code: string) =>
+type LocaleCode = Parameters<typeof switchLocalePath>[0];
+const localeLink = (code: LocaleCode) =>
   recovery ? (code === "en" ? `${base}en/` : base) : switchLocalePath(code);
-const archiveUrl = computed(() =>
-  locale.value === "en"
-    ? "https://twbronycon.org/2026/en/"
-    : "https://twbronycon.org/2026/",
-);
+const archiveYears = computed(() => [
+  {
+    year: "2026",
+    href:
+      locale.value === "en"
+        ? "https://twbronycon.org/2026/en/"
+        : "https://twbronycon.org/2026/",
+  },
+]);
 
 const partners = [
   {
@@ -120,7 +125,7 @@ const socials = [
             <NuxtLink
               v-for="language in locales"
               :key="language.code"
-              class="language-link"
+              class="language-link text-link"
               :to="localeLink(language.code)"
               :external="recovery"
               :lang="language.language"
@@ -153,9 +158,16 @@ const socials = [
       </div>
       <div class="bottom">
         <p>{{ t("footer.copyright") }}</p>
-        <a class="archive-link" :href="archiveUrl">
-          {{ t("archive2026") }}
-        </a>
+        <nav class="archives" :aria-label="t('footer.archives')">
+          <h2 class="archive-title">{{ t("footer.archives") }}</h2>
+          <ul class="archive-years">
+            <li v-for="archive in archiveYears" :key="archive.year">
+              <a class="archive-link text-link" :href="archive.href">{{
+                archive.year
+              }}</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </div>
   </footer>
@@ -207,12 +219,13 @@ const socials = [
   color: inherit;
 }
 
-.language-link {
+.text-link {
   text-decoration: none;
 }
 
-.language-link:hover {
+.text-link:hover {
   color: #d0f4ff;
+  text-shadow: 0 0 0.65em #a5ecff;
 }
 
 .language-link[aria-current="page"] {
@@ -229,12 +242,31 @@ const socials = [
   border-radius: 0.5rem;
 }
 
-.archive-link {
-  text-decoration: none;
-  padding-inline: 0.5rem;
+.archives {
+  display: grid;
+  gap: 0.25rem;
 }
 
-.archive-link:hover,
+.archive-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.archive-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.375rem;
+  max-inline-size: 22rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-link {
+  padding-inline: 0.375rem;
+}
+
 .icon-link:hover {
   background-color: #ffffff24;
 }

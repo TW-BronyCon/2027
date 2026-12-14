@@ -1,11 +1,11 @@
 {
   "announcement": {
     "title": "Taiwan BronyCon 2027 · August 14, 2027",
-    "headline": "Something is coming in summer 2027.",
     "description": "Taiwan BronyCon 2027 will be held on August 14, 2027 at 09:00 (UTC+8) at Asi Space. Stay tuned for more details.",
     "date": "August 14, 2027",
     "time": "09:00 (UTC+8)",
-    "shareImageAlt": "Taiwan BronyCon logo on a dark blue background"
+    "shareImageAlt": "Taiwan BronyCon 2027 logo beside a pony on a rainbow road against a city skyline.",
+    "logoAlt": "Taiwan BronyCon 2027"
   },
   "countdown": {
     "title": "Countdown",
@@ -27,9 +27,9 @@
     "unexpected": "Something went wrong",
     "backHome": "Back to home"
   },
-  "archive2026": "2026 site archive",
   "footer": {
     "partners": "Partner sites",
+    "archives": "Past event sites",
     "language": "Language",
     "social": "Social media and contact",
     "email": "Email",
