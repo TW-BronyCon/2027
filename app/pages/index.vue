@@ -42,14 +42,14 @@ useSeoMeta({
         <div class="announcement">
           <div class="event-heading">
             <h1 class="event-logo"><AnnouncementLogo /></h1>
-            <time class="event-datetime" datetime="2027-08-14T09:00:00+08:00">
+            <time class="event-datetime" datetime="2027-08-14T10:00:00+08:00">
               <span class="event-date">{{ t("announcement.date") }}</span>
               <span class="event-time">{{ t("announcement.time") }}</span>
             </time>
           </div>
           <EventCountdown
             target-date="2027-08-14"
-            target-time="09:00:00"
+            target-time="10:00:00"
             time-zone="Asia/Taipei"
           />
         </div>
